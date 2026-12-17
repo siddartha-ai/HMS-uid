@@ -1,58 +1,44 @@
-# Medical Theme Desktop Application
+# Hospital Management System (HMS)
 
-A professionally restructured Electron.js desktop application built with HTML, Vanilla CSS, and JavaScript.
+A desktop interface for a hospital and patient-services app, built with Electron, HTML, CSS and JavaScript as a user interface design (UID) project.
 
-## New Folder Structure
+## Screens
 
-The project has been organized into a modular, clean, and scalable structure:
+| Area | Pages |
+|---|---|
+| Finding care | Find doctors, doctor details, find hospitals, more hospitals |
+| Appointments | Book an appointment, with form validation |
+| Pharmacy and labs | Buy medicines, with a shopping cart; lab tests |
+| Specialities | Heart, kidney, bone and thyroid, loaded from JSON |
+| Accounts | Register and sign in (demo only) |
 
-```
-project-name/
-├── assets/
-│   ├── css/          # Modular CSS files renamed to kebab-case
-│   ├── js/           # Third-party libraries (JQuery, Bootstrap)
-│   ├── images/       # All general content images
-│   ├── icons/        # Hospital and medical specialty icons
-│   └── videos/       # Project mp4 media clips
-├── src/
-│   ├── pages/        # HTML page components
-│   ├── renderer/     # Page-specific JS handlers
-│   ├── main/         # Electron main-process script
-│   └── preload/      # Electron preload script
-├── data/             # JSON database files loaded via fetch
-├── package.json      # Node dependency and scripts configuration
-├── main.js           # Root Electron main-process entry
-├── preload.js        # Root Electron preload entry
-└── README.md
-```
+## Getting started
 
-## Getting Started
-
-### Prerequisites
-
-You will need [Node.js](https://nodejs.org) installed on your system.
-
-### Installation
-
-Install the necessary dependencies (specifically `electron`):
+Requires [Node.js](https://nodejs.org) 18 or later.
 
 ```bash
+git clone https://github.com/siddartha-ai/HMS-uid.git
+cd HMS-uid
 npm install
-```
-
-### Running the App
-
-To run the application in development mode:
-
-```bash
 npm start
 ```
 
-## Architecture and File Roles
+The download is large (over 100 MB) because the repository includes full-size images and video.
 
-1. **Main Process (`main.js` & `src/main/main-process.js`)**: Coordinates window lifecycle and loads page content.
-2. **Preload Script (`preload.js` & `src/preload/preload-process.js`)**: Safely exposes APIs to render processes.
-3. **Renderer Process (`src/renderer/*`)**: Page-specific DOM events and logic.
-4. **Pages (`src/pages/*`)**: Semantic HTML markup for each views.
-5. **Assets (`assets/*`)**: Static stylesheets, libraries, images, icons, and videos.
-6. **Data (`data/*`)**: Local data sources used by the medical specialties catalog.
+## Project structure
+
+```
+main.js, preload.js   Electron entry points
+src/main/             Window creation and app lifecycle
+src/preload/          Preload script
+src/pages/            One HTML file per screen
+src/renderer/         JavaScript for each screen
+assets/               Styles, images, icons, videos and libraries
+data/                 JSON data for products and specialities
+```
+
+The window runs with `contextIsolation` and `sandbox` on and `nodeIntegration` off.
+
+## Limitations
+
+This is a front-end prototype with no backend or database. Registration and sign-in are for demonstration only and are not secure, so do not enter a real password or medical details.
